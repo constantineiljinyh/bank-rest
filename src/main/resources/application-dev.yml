@@ -1,0 +1,48 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  docker:
+    compose:
+      enabled: false
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankdb
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/changelog/changelog.xml
+
+server:
+  port: 8080
+  error:
+    include-message: ALWAYS
+    include-stacktrace: ALWAYS
+
+
+logging:
+  level:
+    org.springdoc: DEBUG
+    io.swagger: DEBUG
+    org.springframework.web: DEBUG
+    com.fasterxml.jackson: INFO
+
+
+springdoc:
+  packages-to-scan: com.paatom.bankrest.controller
+
+jwt:
+  secret: PDhtfFT2bdEiq9FHGQrTrq2W5SKIPzys45594P/6TTo=
+  expiration: 3600000

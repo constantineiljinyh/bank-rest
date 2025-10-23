@@ -1,0 +1,23 @@
+spring:
+  docker:
+    compose:
+      enabled: false
+  liquibase:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+logging:
+  level:
+    org.springframework.security: WARN
+    org.springdoc: WARN
+
+jwt:
+  secret: PDhtfFT2bdEiq9FHGQrTrq2W5SKIPzys45594P/6TTo=
+  expiration: 3600000
